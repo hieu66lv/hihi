@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ỚN KHẮC LỒN</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/video.js@8.10.0/dist/video-js.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@videojs/themes@1/dist/fantasy/index.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <h1>ỚN KHẮC LỒN</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link active">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Xem Kênh</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar - Channel List -->
+            <aside class="sidebar">
+                <div class="channel-list" id="channelList"></div>
+            </aside>
+
+            <!-- Player Section -->
+            <section class="player-section">
+                <div class="player-container">
+                    <div class="player-wrapper" id="playerWrapper">
+                        <div class="empty-state" id="emptyState">
+                            <i class="fas fa-film"></i>
+                            <h3>Chọn một kênh để xem</h3>
+                            <p>Chọn kênh từ danh sách bên trái để bắt đầu xem</p>
+                        </div>
+                        <div class="video-container" id="videoContainer" style="display: none;">
+                            <video id="videoPlayer" class="video-js vjs-big-play-centered vjs-fantasy" controls preload="auto" width="100%" height="100%">
+                                <p class="vjs-no-js">
+                                    Trình duyệt không hỗ trợ video. Vui lòng cập nhật trình duyệt.
+                                </p>
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Live Stream Portal &copy; 2024</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/video.js@8.10.0/dist/video.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/videojs-contrib-hls@5.15.0/dist/videojs-contrib-hls.min.js"></script>
+    <script src="app.js?v=11"></script>
+</body>
+</html>

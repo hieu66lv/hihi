@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị - Live Stream Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <h1>Live Stream Portal</h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Xem Kênh</span>
+                    </a>
+                    <a href="admin.html" class="nav-link active">
+                        <i class="fas fa-cog"></i>
+                        <span>Quản Trị</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content admin-layout">
+            <div class="admin-header">
+                <h1><i class="fas fa-tachometer-alt"></i> Bảng Quản Trị</h1>
+                <p>Quản lý các kênh live stream của bạn</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalChannels">0</span>
+                        <span class="stat-label">Tổng Kênh</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon online">
+                        <i class="fas fa-signal"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="onlineChannels">0</span>
+                        <span class="stat-label">Đang Hoạt Động</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalViews">0</span>
+                        <span class="stat-label">Lượt Xem</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm kênh...">
+                </div>
+                <p class="sort-hint"><i class="fas fa-arrows-alt-v"></i> Kéo thả để sắp xếp thứ tự kênh</p>
+                <button class="btn btn-primary" onclick="openAddModal()">
+                    <i class="fas fa-plus"></i>
+                    Thêm Kênh Mới
+                </button>
+            </div>
+
+            <!-- Channel Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="col-drag"></th>
+                            <th class="col-order">#</th>
+                            <th class="col-thumb">Thumbnail</th>
+                            <th class="col-name">Tên Kênh</th>
+                            <th class="col-link">Link Stream</th>
+                            <th class="col-category">Danh Mục</th>
+                            <th class="col-views">Lượt Xem</th>
+                            <th class="col-actions">Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminChannelList">
+                        <!-- Channels will be loaded here -->
+                    </tbody>
+                </table>
+                <div class="empty-table" id="emptyTable" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <h3>Chưa có kênh nào</h3>
+                    <p>Thêm kênh đầu tiên để bắt đầu</p>
+                    <button class="btn btn-primary" onclick="openAddModal()">
+                        <i class="fas fa-plus"></i>
+                        Thêm Kênh Mới
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Live Stream Portal &copy; 2024</p>
+        </footer>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="channelModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fas fa-plus-circle"></i> Thêm Kênh Mới</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="channelForm" onsubmit="saveChannel(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="channelId">
+                    <div class="form-group">
+                        <label for="channelName">
+                            <i class="fas fa-tv"></i> Tên Kênh
+                        </label>
+                        <input type="text" id="channelName" placeholder="VD: Kênh Thể Thao" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="channelLink">
+                            <i class="fas fa-link"></i> Link M3U8
+                        </label>
+                        <input type="url" id="channelLink" placeholder="https://example.com/stream.m3u8" required>
+                        <small class="form-hint">Hỗ trợ link .m3u8 trực tiếp</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="channelCategory">
+                            <i class="fas fa-folder"></i> Danh Mục
+                        </label>
+                        <select id="channelCategory">
+                            <option value="general">Tổng Hợp</option>
+                            <option value="sports">Thể Thao</option>
+                            <option value="news">Tin Tức</option>
+                            <option value="entertainment">Giải Trí</option>
+                            <option value="kids">Trẻ Em</option>
+                            <option value="music">Âm Nhạc</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="channelLogo">
+                            <i class="fas fa-image"></i> Logo URL (Tùy chọn)
+                        </label>
+                        <input type="url" id="channelLogo" placeholder="https://example.com/logo.png">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">
+                        <i class="fas fa-times"></i> Hủy
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Lưu Kênh
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Xác Nhận Xóa</h2>
+                <button class="modal-close" onclick="closeDeleteModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn xóa kênh <strong id="deleteChannelName"></strong>?</p>
+                <p class="text-muted">Hành động này không thể hoàn tác.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">
+                    <i class="fas fa-times"></i> Hủy
+                </button>
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+                    <i class="fas fa-trash"></i> Xóa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js?v=11"></script>
+</body>
+</html>
